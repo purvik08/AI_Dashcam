@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Dashcam Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h1 class="brand">AI Dashcam<span class="dot">.</span></h1>
+            <nav class="nav-links">
+                <a href="#" class="active" id="nav-dashboard">Dashboard</a>
+                <a href="#" id="nav-vision">Vision Web Cam</a>
+                <a href="#" id="nav-settings">Settings</a>
+            </nav>
+            <div class="server-status">
+                <div class="status-indicator live"></div>
+                <span>Server Running :8080</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            
+            <!-- Dashboard View -->
+            <div id="view-dashboard" class="view active">
+                <header>
+                    <h2>Live Telemetry</h2>
+                </header>
+                
+                <div class="telemetry-grid">
+                    <div class="card glass">
+                        <span class="card-title">Distance (cm)</span>
+                        <div class="card-value" id="val-distance">--</div>
+                    </div>
+                    <div class="card glass">
+                        <span class="card-title">Heap Free (KB)</span>
+                        <div class="card-value" id="val-heap">--</div>
+                    </div>
+                    <div class="card glass">
+                        <span class="card-title">CPU Temp (°C)</span>
+                        <div class="card-value" id="val-temp">--</div>
+                    </div>
+                    <div class="card glass">
+                        <span class="card-title">Ambient Lux</span>
+                        <div class="card-value" id="val-lux">--</div>
+                    </div>
+                    <div class="card glass">
+                        <span class="card-title">Device Uptime</span>
+                        <div class="card-value" id="val-uptime">--</div>
+                    </div>
+                </div>
+
+                <div class="logs-section glass">
+                    <div class="logs-header">
+                        <h3>Event Stream</h3>
+                        <div id="logs-count">0 Events</div>
+                    </div>
+                    <div class="logs-container" id="logs-container">
+                        <div class="empty-state">Waiting for dashcam connection...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="view-settings" class="view">
+                <header>
+                    <h2>Settings</h2>
+                </header>
+                <div class="card glass settings-card">
+                    <h3>Device Registration</h3>
+                    <p>Enter the ESP32 Dashcam's IP address to access the live video feed (e.g. 192.168.1.50).</p>
+                    <input type="text" id="input-dashcam-ip" placeholder="192.168.1.50" class="glass-input">
+                    <br><br>
+                    <h3>OpenAI Integration</h3>
+                    <p>Enter your API key so the dashcam can request real AI completions. If blank, the server will respond with mocked outputs.</p>
+                    <input type="password" id="input-api-key" placeholder="sk-..." class="glass-input">
+                    <button class="btn-primary" id="btn-save-key">Save Settings</button>
+                    <div id="status-key" class="save-status"></div>
+                </div>
+            </div>
+
+            <!-- Vision Web Cam View -->
+            <div id="view-vision" class="view">
+                <header>
+                    <h2>Live Vision Matrix</h2>
+                </header>
+                <div class="vision-container glass">
+                    <div class="vision-frame">
+                        <img id="vid-stream" src="" alt="Dashcam Stream Offline" crossorigin="anonymous">
+                        <canvas id="vid-canvas" style="display:none;"></canvas>
+                        <div class="recording-indicator" id="rec-dot">REC</div>
+                    </div>
+                    <div class="vision-controls">
+                        <button class="btn-action btn-snapshot" id="btn-snapshot">📸 Take Snapshot</button>
+                        <button class="btn-action btn-record" id="btn-record">🔴 Start Recording</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+</html>
